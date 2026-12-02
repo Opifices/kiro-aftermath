@@ -1,0 +1,1 @@
+{"name":"aftermath-evidence-desk","version":"1.0.2","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test.mjs"}}

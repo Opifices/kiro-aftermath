@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b101c">
+  <meta name="description" content="Kiro Aftermath: a local proof-of-concept for recoverable Kiro Power operations and evidence-based continuation.">
+  <title>Kiro Aftermath | Ghost Operations Lab</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/demo" aria-label="Kiro Aftermath demo home">
+        <span class="logo" aria-hidden="true">K<span class="spark">✳</span></span>
+        <span><strong>KIRO AFTERMATH</strong><small>RECOVERABLE POWERS · v1.1.0rc1</small></span>
+      </a>
+      <span class="environment"><span class="environment-dot"></span> LOCAL SIMULATION · NO REAL APIs</span>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">EXTERNAL EFFECT RECOVERY FOR KIRO AGENTS</p>
+        <h1 id="heroTitle">Your agent said <span>timeout.</span><br>What actually happened?</h1>
+        <p class="lead">A timeout is <b>not</b> a failed operation. Aftermath checks the receiver’s evidence before allowing another effect. When the result is uncertain, that uncertainty stays visible.</p>
+        <div class="hero-metrics" aria-label="Product principles">
+          <span><i class="metric-dot amber"></i> Ghosts are unknown, not failed</span>
+          <span><i class="metric-dot mint"></i> Safe continuation is conditional</span>
+        </div>
+      </div>
+      <aside class="hero-aside"><span class="pulse-ring" aria-hidden="true"><span class="pulse-core">?</span></span><p>AGENT CLAIM <b>≠</b> PROVIDER PROOF</p></aside>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card guide" aria-labelledby="guideTitle">
+          <div class="card-kicker">INTERACTIVE WALKTHROUGH</div>
+          <h2 id="guideTitle">Follow the evidence</h2>
+          <p class="muted">Five steps, one external operation. Run them in order or inspect any stage manually.</p>
+          <ol id="guideSteps" class="step-list" aria-label="Demonstration progress">
+            <li class="current" data-step="0"><b>01</b><span>Prepare operation<small>Stable identity before dispatch</small></span><span class="step-state">NOW</span></li>
+            <li data-step="1"><b>02</b><span>Lose acknowledgement<small>Receiver commits, agent times out</small></span><span class="step-state">—</span></li>
+            <li data-step="2"><b>03</b><span>Check retry decision<small>Safe or blocked, with a reason</small></span><span class="step-state">—</span></li>
+            <li data-step="3"><b>04</b><span>Observe real mock state<small>Provider evidence resolves the ghost</small></span><span class="step-state">—</span></li>
+            <li data-step="4"><b>05</b><span>Compare strategies<small>Naive vs guarded, same incident</small></span><span class="step-state">—</span></li>
+          </ol>
+          <button id="nextStep" class="button accent wide">01 — Prepare operation <span aria-hidden="true">→</span></button>
+          <button id="resetScenario" class="text-button wide">Reset and start a new operation</button>
+        </section>
+        <section class="card config" aria-label="Scenario settings">
+          <div class="card-kicker">CONFIGURATION</div>
+          <h2>Scenario</h2>
+          <label for="scenario">Preset</label>
+          <select id="scenario">
+            <option value="deploy">Deployment / cloud configuration</option>
+            <option value="refund">Refund / financial effect (mock)</option>
+          </select>
+          <label for="provider">Receiver behavior</label>
+          <select id="provider"><option value="MOCK_UNSAFE">Non-idempotent mock (blocks repeat)</option><option value="MOCK_IDEMPOTENT">Idempotent mock (allows same key)</option></select>
+          <label for="businessId">Business operation ID</label>
+          <input id="businessId" value="demo-deploy-001" autocomplete="off" spellcheck="false">
+          <label for="payload">Payload (JSON)</label>
+          <textarea id="payload" spellcheck="false" rows="3">{"service":"web-api","revision":7}</textarea>
+          <details class="advanced"><summary>Local demo authentication</summary><label for="token">Development bearer token</label><input type="password" id="token" value="local-demo-token" autocomplete="off"></details>
+          <div class="inbox"><p class="card-kicker">GHOST OPERATIONS INBOX</p><p id="healthStatus" class="config-hint" role="status">Checking gateway…</p><label for="inboxList">Saved operations (latest 100)</label><select id="inboxList"><option value="">Loading…</option></select><button id="refreshInbox" class="button secondary wide">Refresh inbox</button><button id="inspectInbox" class="button secondary wide">Inspect selected</button></div>
+          <details class="advanced"><summary>Resume an existing operation</summary><label for="resumeId">Operation ID (from Kiro or a previous session)</label><input id="resumeId" autocomplete="off" spellcheck="false" placeholder="Paste operation UUID"><button id="resume" class="button secondary wide" style="margin-top:10px">Inspect saved operation</button><p class="config-hint">Read-only resume; no new dispatch is triggered.</p></details>
+          <p class="config-hint">All effects are written to separate local mock databases. Neither example contacts an AWS, Stripe or payment account.</p>
+        </section>
+      </aside>
+
+      <div class="content">
+        <section class="card current" aria-labelledby="currentTitle">
+          <div><p class="card-kicker" id="currentTitle">CURRENT OPERATION</p><div id="opId" class="operation-id">Not prepared</div><p id="currentSummary" class="muted">Prepare an effect to assign a stable identity before sending anything.</p></div>
+          <div id="status" class="status-chip neutral" role="status" aria-live="polite">NOT STARTED</div><div class="config-hint">Transport: <strong id="transportState">NOT STARTED</strong><br>Evidence: <strong id="evidenceValidity">NOT CHECKED</strong></div>
+        </section>
+
+        <section id="ghostCard" class="ghost-card" hidden aria-live="polite">
+          <div class="ghost-glyph" aria-hidden="true">?</div>
+          <div><p class="ghost-eyebrow">GHOST OPERATION DETECTED</p><h2>It may have happened. We cannot prove it yet.</h2><p>The remote receiver could have committed the effect even though Kiro did not receive the acknowledgement. Do not treat this as failure.</p></div>
+          <span class="ghost-tag">UNKNOWN</span>
+        </section>
+
+        <section class="card decision" aria-labelledby="decisionTitle">
+          <div class="section-title"><div><p class="card-kicker">DECISION ENGINE</p><h2 id="decisionTitle">What can happen next?</h2></div><span class="section-note">Rules · evidence · receiver guarantees</span></div>
+          <div id="decisionResult" class="decision-box awaiting"><span class="decision-icon" aria-hidden="true">—</span><div><strong>Awaiting evaluation</strong><p>Run “Check retry decision” to see whether the same operation may be repeated.</p></div></div>
+          <div class="action-row"><button id="preview" class="button secondary">Evaluate SAME_KEY</button><button id="retry" class="button secondary">Retry SAME_KEY</button><button id="observe" class="button secondary">Observe receiver</button></div>
+        </section>
+
+        <section class="card timeline" aria-labelledby="timelineTitle">
+          <div class="section-title"><div><p class="card-kicker">EVIDENCE, NOT ASSUMPTIONS</p><h2 id="timelineTitle">Two sides of the same operation</h2></div><span class="section-note">Local evidence history</span></div>
+          <div class="lanes"><div class="lane"><h3><span class="lane-dot agent-dot"></span> AGENT / DISPATCH</h3><div id="agentLane" class="lane-events"><div class="empty">No agent events yet.</div></div></div><div class="lane"><h3><span class="lane-dot provider-dot"></span> REMOTE RECEIVER / WITNESSES</h3><div id="providerLane" class="lane-events"><div class="empty">No receiver evidence yet.</div></div></div></div>
+          <p class="semantic-note">An event in the agent lane is not proof of a remote effect. The receiver lane contains only observations returned from the separate simulator.</p>
+        </section>
+
+        <section class="two-column">
+          <section class="card recovery" aria-labelledby="recoveryTitle"><div class="section-title"><div><p class="card-kicker">SAFE CONTINUATION</p><h2 id="recoveryTitle">Suggested next actions</h2></div></div><div id="recoveryPlan" class="plan-list"><p class="empty">Prepare an operation to inspect recovery options.</p></div><button id="propose" class="button ghost-button">Refresh recovery plan</button></section>
+          <section class="card proof" aria-labelledby="certificateTitle"><div class="section-title"><div><p class="card-kicker">LIMITED EVIDENCE RECEIPT</p><h2 id="certificateTitle">What has been proved?</h2></div></div><div id="receipt" class="receipt-list"><p class="empty">Request a receipt after preparing an operation.</p></div><button id="certificate" class="button ghost-button">Generate local receipt</button><button id="exportHandoff" class="button secondary wide">Export read-only handoff</button><button id="recoverBarrier" class="button secondary wide">Recover abandoned dispatch barrier</button><p class="subnote">Recovery does not cancel a remote request or prove absence.</p><p class="subnote">HMAC is signed by this demo service. It is not a provider signature or a production certificate.</p></section>
+        </section>
+
+        <section class="card comparison" aria-labelledby="comparisonTitle"><div class="section-title"><div><p class="card-kicker">CONTROLLED MOCK EXPERIMENT</p><h2 id="comparisonTitle">Same timeout. Three different outcomes.</h2></div><button id="contrast" class="button secondary">Run isolated comparison</button></div><p class="muted">The deliberately naive baseline blindly retries with a new key. Aftermath either blocks that unsafe retry or uses receiver-enforced same-key deduplication. This is a local simulation, not a benchmark against production competitors.</p><div id="contrastGrid" class="contrast-grid"><div class="empty">Run the comparison to see the remote effect count for each strategy.</div></div></section>
+
+        <section class="card impact" aria-labelledby="impactTitle"><div class="section-title"><div><p class="card-kicker">CAUSAL IMPACT · ILLUSTRATIVE GRAPH</p><h2 id="impactTitle">What might depend on the incident?</h2></div><button id="impact" class="button secondary">Analyze sample graph</button></div><p class="muted">A synthetic dependency example. Agent-submitted edges cannot certify independence; the API deliberately does not label any node PRESERVABLE without a trusted certificate.</p><div id="impactGraph" class="impact-graph"><div class="empty">Analyze the sample to see uncertainty propagate.</div></div></section>
+
+        <section class="card diagnostics"><details><summary>Technical response · full JSON</summary><pre id="output" aria-label="Raw API response">No response yet.</pre></details><div class="footer"><span>KIRO AFTERMATH · v1.1.0rc1</span><span>REFERENCE MOCK ONLY · NOT AFFILIATED WITH AWS / KIRO</span></div></section>
+        <div id="notice" class="notice" role="alert" aria-live="assertive" hidden></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,2940 @@
+openapi: 3.1.0
+info:
+  title: Kiro Aftermath — executable reference subset
+  description: Local-only demo. No production identity, security, or real vendor certification.
+  version: 1.1.0rc1
+paths:
+  /healthz:
+    get:
+      summary: Healthz
+      description: Bounded unauthenticated liveness/pairing check; never authorizes
+        dispatch.
+      operationId: healthz_healthz_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/demo/contrast:
+    post:
+      summary: Demo Contrast
+      description: 'Isolated simulated baseline: same lost response, different safeguards.
+
+
+        Deliberately naive behavior is confined to independent temporary mock
+
+        databases; it never mutates the active ledger or uses a real API.
+
+        This is NOT a comparison against a production-grade alternative.'
+      operationId: demo_contrast_v1_demo_contrast_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contrast'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/providers/{provider}/capabilities:
+    get:
+      summary: Capabilities
+      operationId: capabilities_v1_providers__provider__capabilities_get
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Provider
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Capabilities'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/prepare:
+    post:
+      summary: Prepare
+      operationId: prepare_v1_operations_prepare_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepareRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prepared'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/operations:
+    get:
+      summary: List Operations
+      operationId: list_operations_v1_operations_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationList'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/knowledge:
+    get:
+      summary: Knowledge
+      operationId: knowledge_v1_operations__operation_id__knowledge_get
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Knowledge'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/timeline:
+    get:
+      summary: Timeline
+      operationId: timeline_v1_operations__operation_id__timeline_get
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Timeline'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/actions/evaluate:
+    post:
+      summary: Evaluate
+      operationId: evaluate_v1_actions_evaluate_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluateRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admission'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/actions/dispatch:
+    post:
+      summary: Dispatch
+      operationId: dispatch_v1_actions_dispatch_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DispatchRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DispatchResult'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/mark-uncertain:
+    post:
+      summary: Mark Uncertain
+      description: 'Local demo only: recover a stranded send barrier after a lost
+        worker.
+
+
+        This does NOT prove the request failed or stop an old remote request.
+
+        It merely releases a local in-flight gate so retry admission can again
+
+        be decided from the receiver''s guarantee. Unsafe receivers still block.'
+      operationId: mark_uncertain_v1_operations__operation_id__mark_uncertain_post
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoveryResult'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/observe:
+    post:
+      summary: Observe
+      operationId: observe_v1_operations__operation_id__observe_post
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Observation'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/reconcile:
+    post:
+      summary: Reconcile
+      operationId: reconcile_v1_operations__operation_id__reconcile_post
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reconciliation'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/recovery-plan:
+    get:
+      summary: Recovery Plan
+      operationId: recovery_plan_v1_operations__operation_id__recovery_plan_get
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoveryPlan'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/operations/{operation_id}/receipt:
+    get:
+      summary: Receipt
+      operationId: receipt_v1_operations__operation_id__receipt_get
+      parameters:
+      - name: operation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Operation Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/cases/open:
+    post:
+      summary: Open Case
+      operationId: open_case_v1_cases_open_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseCreated'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/cases/{case_id}:
+    get:
+      summary: Get Case
+      operationId: get_case_v1_cases__case_id__get
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseView'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/cases/{case_id}/certificate:
+    get:
+      summary: Case Certificate
+      operationId: case_certificate_v1_cases__case_id__certificate_get
+      parameters:
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedEnvelope'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/checkpoints:
+    post:
+      summary: Create Checkpoint
+      operationId: create_checkpoint_v1_checkpoints_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckpointRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Marker'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/checkpoints/{checkpoint_id}:
+    get:
+      summary: Get Checkpoint
+      operationId: get_checkpoint_v1_checkpoints__checkpoint_id__get
+      parameters:
+      - name: checkpoint_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Checkpoint Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkerView'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+      security:
+      - LocalDemoBearer: []
+  /v1/handoffs:
+    post:
+      summary: Create Handoff
+      operationId: create_handoff_v1_handoffs_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoffRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedEnvelope'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/handoffs/{handoff_id}:
+    get:
+      summary: Get Handoff
+      operationId: get_handoff_v1_handoffs__handoff_id__get
+      parameters:
+      - name: handoff_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Handoff Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedEnvelope'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '410':
+          description: Handoff expired
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+  /v1/impact/explain:
+    post:
+      summary: Impact
+      operationId: impact_v1_impact_explain_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Authorization
+      - name: x-tenant
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-tenant
+          title: X-Tenant
+      - name: x-principal
+        in: header
+        required: false
+        schema:
+          type: string
+          default: local-developer
+          title: X-Principal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImpactRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImpactResponse'
+        '404':
+          description: Resource absent or outside demo owner scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Service Unavailable
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '411':
+          description: Fixed Content-Length required; chunked unsupported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '413':
+          description: Request exceeds body size limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+      - LocalDemoBearer: []
+components:
+  schemas:
+    Admission:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        key_mode:
+          type: string
+          enum:
+          - INITIAL
+          - SAME_KEY
+          - FRESH_KEY
+          title: Key Mode
+        verdict:
+          type: string
+          enum:
+          - ADMIT
+          - BLOCK
+          - REVIEW
+          - NEED_OBSERVATION
+          title: Verdict
+        reason_code:
+          type: string
+          title: Reason Code
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        dispatch_authorized:
+          type: boolean
+          title: Dispatch Authorized
+        contract:
+          type: string
+          title: Contract
+        contract_digest:
+          type: string
+          title: Contract Digest
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+        mode:
+          type: string
+          title: Mode
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+      type: object
+      required:
+      - operation_id
+      - key_mode
+      - verdict
+      - reason_code
+      - effect_knowledge
+      - dispatch_authorized
+      - contract
+      - contract_digest
+      - evidence_validity
+      - mode
+      - absence_proven
+      title: Admission
+    Capabilities:
+      properties:
+        provider:
+          type: string
+          title: Provider
+        supported:
+          type: boolean
+          title: Supported
+        effective_profile:
+          type: string
+          title: Effective Profile
+        can_dispatch:
+          type: boolean
+          title: Can Dispatch
+      additionalProperties: true
+      type: object
+      required:
+      - provider
+      - supported
+      - effective_profile
+      - can_dispatch
+      title: Capabilities
+    CaseCreated:
+      properties:
+        case_id:
+          type: string
+          title: Case Id
+        title:
+          type: string
+          title: Title
+        operation_ids:
+          items:
+            type: string
+          type: array
+          title: Operation Ids
+      type: object
+      required:
+      - case_id
+      - title
+      - operation_ids
+      title: CaseCreated
+    CaseRequest:
+      properties:
+        title:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Title
+        operation_ids:
+          items:
+            type: string
+          type: array
+          maxItems: 100
+          title: Operation Ids
+      additionalProperties: false
+      type: object
+      required:
+      - title
+      title: CaseRequest
+    CaseView:
+      properties:
+        membership_validity:
+          type: string
+          enum:
+          - LOCAL_MEMBERSHIP_MATCH
+          - ORIGINAL_MEMBERSHIP_UNVERIFIED
+          title: Membership Validity
+        case_id:
+          type: string
+          title: Case Id
+        title:
+          type: string
+          title: Title
+        operations:
+          items:
+            $ref: '#/components/schemas/Knowledge'
+          type: array
+          title: Operations
+        created_at:
+          type: string
+          title: Created At
+      type: object
+      required:
+      - membership_validity
+      - case_id
+      - title
+      - operations
+      - created_at
+      title: CaseView
+    CheckpointRequest:
+      properties:
+        marker:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Marker
+        operation_ids:
+          items:
+            type: string
+          type: array
+          maxItems: 100
+          title: Operation Ids
+      additionalProperties: false
+      type: object
+      required:
+      - marker
+      title: CheckpointRequest
+    Contrast:
+      properties:
+        scope:
+          type: string
+          title: Scope
+        scenario:
+          type: string
+          title: Scenario
+        not_a_real_vendor_comparison:
+          type: boolean
+          const: true
+          title: Not A Real Vendor Comparison
+        comparisons:
+          items:
+            $ref: '#/components/schemas/ContrastRow'
+          type: array
+          title: Comparisons
+      type: object
+      required:
+      - scope
+      - scenario
+      - not_a_real_vendor_comparison
+      - comparisons
+      title: Contrast
+    ContrastRow:
+      properties:
+        id:
+          type: string
+          title: Id
+        title:
+          type: string
+          title: Title
+        remote_effects:
+          type: integer
+          title: Remote Effects
+        retry_executed:
+          type: boolean
+          title: Retry Executed
+        decision:
+          type: string
+          title: Decision
+        risk:
+          type: string
+          title: Risk
+      additionalProperties: true
+      type: object
+      required:
+      - id
+      - title
+      - remote_effects
+      - retry_executed
+      - decision
+      - risk
+      title: ContrastRow
+    DispatchRequest:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        key_mode:
+          type: string
+          enum:
+          - INITIAL
+          - SAME_KEY
+          - FRESH_KEY
+          title: Key Mode
+          default: INITIAL
+        simulate_timeout_after_commit:
+          type: boolean
+          title: Simulate Timeout After Commit
+          default: false
+        simulate_timeout_before_provider:
+          type: boolean
+          title: Simulate Timeout Before Provider
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - operation_id
+      title: DispatchRequest
+    DispatchResult:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        attempt_id:
+          type: string
+          title: Attempt Id
+        dispatch_state:
+          type: string
+          title: Dispatch State
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        provider_result_exposed:
+          type: boolean
+          title: Provider Result Exposed
+        mock_provider_created_effect:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Mock Provider Created Effect
+        warning:
+          type: string
+          title: Warning
+      type: object
+      required:
+      - operation_id
+      - attempt_id
+      - dispatch_state
+      - effect_knowledge
+      - provider_result_exposed
+      - mock_provider_created_effect
+      - warning
+      title: DispatchResult
+    EffectIdentity:
+      properties:
+        effect_id:
+          type: string
+          title: Effect Id
+        request_digest:
+          type: string
+          title: Request Digest
+        external_key:
+          type: string
+          title: External Key
+        correlation_token:
+          type: string
+          title: Correlation Token
+      type: object
+      required:
+      - effect_id
+      - request_digest
+      - external_key
+      - correlation_token
+      title: EffectIdentity
+    ErrorResponse:
+      properties:
+        detail:
+          anyOf:
+          - type: string
+          - additionalProperties: true
+            type: object
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: ErrorResponse
+    EvaluateRequest:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        key_mode:
+          type: string
+          enum:
+          - INITIAL
+          - SAME_KEY
+          - FRESH_KEY
+          title: Key Mode
+          default: INITIAL
+      additionalProperties: false
+      type: object
+      required:
+      - operation_id
+      title: EvaluateRequest
+    EvidenceState:
+      properties:
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Multiplicity
+        source:
+          type: string
+          title: Source
+        coverage:
+          type: string
+          title: Coverage
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+        historical_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Historical Knowledge
+        historical_multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Historical Multiplicity
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+      type: object
+      required:
+      - effect_knowledge
+      - multiplicity
+      - source
+      - coverage
+      - absence_proven
+      - historical_knowledge
+      - historical_multiplicity
+      - evidence_validity
+      title: EvidenceState
+    GraphEdge:
+      properties:
+        source:
+          type: string
+          title: Source
+        target:
+          type: string
+          title: Target
+        certainty:
+          type: string
+          enum:
+          - PROVEN
+          - POSSIBLE
+          title: Certainty
+          default: POSSIBLE
+      additionalProperties: false
+      type: object
+      required:
+      - source
+      - target
+      title: GraphEdge
+    HandoffRequest:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        expires_in_seconds:
+          type: integer
+          maximum: 86400.0
+          minimum: 30.0
+          title: Expires In Seconds
+          default: 600
+      additionalProperties: false
+      type: object
+      required:
+      - operation_id
+      title: HandoffRequest
+    Health:
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - review_required
+          title: Status
+        mode:
+          type: string
+          title: Mode
+        version:
+          type: string
+          title: Version
+        paired_lineage_matches:
+          type: boolean
+          title: Paired Lineage Matches
+        scope:
+          type: string
+          const: LINEAGE_PAIR_ONLY
+          title: Scope
+        operation_evidence_checked:
+          type: boolean
+          const: false
+          title: Operation Evidence Checked
+      type: object
+      required:
+      - status
+      - mode
+      - version
+      - paired_lineage_matches
+      - scope
+      - operation_evidence_checked
+      title: Health
+    ImpactRequest:
+      properties:
+        nodes:
+          items:
+            type: string
+          type: array
+          maxItems: 500
+          title: Nodes
+        seeds:
+          items:
+            type: string
+          type: array
+          maxItems: 500
+          minItems: 1
+          title: Seeds
+        edges:
+          items:
+            $ref: '#/components/schemas/GraphEdge'
+          type: array
+          maxItems: 2000
+          title: Edges
+      additionalProperties: false
+      type: object
+      required:
+      - seeds
+      title: ImpactRequest
+    ImpactResponse:
+      properties:
+        classification:
+          additionalProperties:
+            type: string
+          type: object
+          title: Classification
+        trusted_independence_certificates:
+          type: integer
+          const: 0
+          title: Trusted Independence Certificates
+        can_assert_preservation:
+          type: boolean
+          const: false
+          title: Can Assert Preservation
+        reason:
+          type: string
+          title: Reason
+      type: object
+      required:
+      - classification
+      - trusted_independence_certificates
+      - can_assert_preservation
+      - reason
+      title: ImpactResponse
+    Knowledge:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Multiplicity
+        source:
+          type: string
+          title: Source
+        coverage:
+          type: string
+          title: Coverage
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+        historical_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Historical Knowledge
+        historical_multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Historical Multiplicity
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+      type: object
+      required:
+      - operation_id
+      - effect_knowledge
+      - multiplicity
+      - source
+      - coverage
+      - absence_proven
+      - historical_knowledge
+      - historical_multiplicity
+      - evidence_validity
+      title: Knowledge
+    Marker:
+      properties:
+        checkpoint_id:
+          type: string
+          title: Checkpoint Id
+        marker:
+          type: string
+          title: Marker
+        operation_ids:
+          items:
+            type: string
+          type: array
+          title: Operation Ids
+        is_native_kiro_checkpoint:
+          type: boolean
+          const: false
+          title: Is Native Kiro Checkpoint
+      type: object
+      required:
+      - checkpoint_id
+      - marker
+      - operation_ids
+      - is_native_kiro_checkpoint
+      title: Marker
+    MarkerView:
+      properties:
+        checkpoint_id:
+          type: string
+          title: Checkpoint Id
+        marker:
+          type: string
+          title: Marker
+        operation_ids:
+          items:
+            type: string
+          type: array
+          title: Operation Ids
+        is_native_kiro_checkpoint:
+          type: boolean
+          const: false
+          title: Is Native Kiro Checkpoint
+        membership_validity:
+          type: string
+          enum:
+          - LOCAL_MEMBERSHIP_MATCH
+          - ORIGINAL_MEMBERSHIP_UNVERIFIED
+          title: Membership Validity
+        knowledge:
+          additionalProperties:
+            $ref: '#/components/schemas/EvidenceState'
+          type: object
+          title: Knowledge
+      type: object
+      required:
+      - checkpoint_id
+      - marker
+      - operation_ids
+      - is_native_kiro_checkpoint
+      - membership_validity
+      - knowledge
+      title: MarkerView
+    Observation:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Multiplicity
+        source:
+          type: string
+          title: Source
+        coverage:
+          type: string
+          title: Coverage
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+        historical_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Historical Knowledge
+        historical_multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Historical Multiplicity
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+        observation_id:
+          type: string
+          title: Observation Id
+        observed_count:
+          type: integer
+          title: Observed Count
+        effect_ids:
+          items:
+            type: string
+          type: array
+          title: Effect Ids
+        effects:
+          items:
+            $ref: '#/components/schemas/EffectIdentity'
+          type: array
+          title: Effects
+        provider_revision:
+          type: integer
+          title: Provider Revision
+        provider_epoch:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Provider Epoch
+        observed_at:
+          type: string
+          title: Observed At
+        authentic_vendor_attestation:
+          type: boolean
+          const: false
+          title: Authentic Vendor Attestation
+        complete_for_mock_database:
+          type: boolean
+          title: Complete For Mock Database
+      type: object
+      required:
+      - operation_id
+      - effect_knowledge
+      - multiplicity
+      - source
+      - coverage
+      - absence_proven
+      - historical_knowledge
+      - historical_multiplicity
+      - evidence_validity
+      - observation_id
+      - observed_count
+      - effect_ids
+      - effects
+      - provider_revision
+      - provider_epoch
+      - observed_at
+      - authentic_vendor_attestation
+      - complete_for_mock_database
+      title: Observation
+    OperationList:
+      properties:
+        operations:
+          items:
+            $ref: '#/components/schemas/OperationSummary'
+          type: array
+          title: Operations
+        limit:
+          type: integer
+          title: Limit
+      type: object
+      required:
+      - operations
+      - limit
+      title: OperationList
+    OperationSummary:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Multiplicity
+        source:
+          type: string
+          title: Source
+        coverage:
+          type: string
+          title: Coverage
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+        historical_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Historical Knowledge
+        historical_multiplicity:
+          type: string
+          enum:
+          - ONE
+          - MULTIPLE
+          - UNDETERMINED
+          title: Historical Multiplicity
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+        business_operation_id:
+          type: string
+          title: Business Operation Id
+        provider:
+          type: string
+          title: Provider
+        created_at:
+          type: string
+          title: Created At
+        transport_state:
+          type: string
+          title: Transport State
+      type: object
+      required:
+      - operation_id
+      - effect_knowledge
+      - multiplicity
+      - source
+      - coverage
+      - absence_proven
+      - historical_knowledge
+      - historical_multiplicity
+      - evidence_validity
+      - business_operation_id
+      - provider
+      - created_at
+      - transport_state
+      title: OperationSummary
+    PrepareRequest:
+      properties:
+        provider:
+          type: string
+          enum:
+          - MOCK_IDEMPOTENT
+          - MOCK_UNSAFE
+          title: Provider
+          default: MOCK_IDEMPOTENT
+        account:
+          type: string
+          maxLength: 120
+          minLength: 1
+          title: Account
+          default: mock-account
+        operation_type:
+          type: string
+          const: effect.create
+          title: Operation Type
+          default: effect.create
+        business_operation_id:
+          type: string
+          maxLength: 120
+          minLength: 1
+          title: Business Operation Id
+        payload:
+          additionalProperties: true
+          type: object
+          title: Payload
+      additionalProperties: false
+      type: object
+      required:
+      - business_operation_id
+      - payload
+      title: PrepareRequest
+    Prepared:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        binding_id:
+          type: string
+          title: Binding Id
+        correlation_token:
+          type: string
+          title: Correlation Token
+        external_key:
+          type: string
+          title: External Key
+        request_digest:
+          type: string
+          title: Request Digest
+        replayed:
+          type: boolean
+          title: Replayed
+      type: object
+      required:
+      - operation_id
+      - binding_id
+      - correlation_token
+      - external_key
+      - request_digest
+      - replayed
+      title: Prepared
+    Receipt:
+      properties:
+        payload:
+          additionalProperties: true
+          type: object
+          title: Payload
+        canonical_subset:
+          type: string
+          title: Canonical Subset
+        digest:
+          type: string
+          title: Digest
+        authenticator_type:
+          type: string
+          const: HMAC_SHA256_DEMO_ONLY
+          title: Authenticator Type
+        authenticator:
+          type: string
+          title: Authenticator
+        is_provider_signature:
+          type: boolean
+          const: false
+          title: Is Provider Signature
+        receipt:
+          additionalProperties: true
+          type: object
+          title: Receipt
+      type: object
+      required:
+      - payload
+      - canonical_subset
+      - digest
+      - authenticator_type
+      - authenticator
+      - is_provider_signature
+      - receipt
+      title: Receipt
+    Reconciliation:
+      properties:
+        observation:
+          $ref: '#/components/schemas/Observation'
+        recovery:
+          $ref: '#/components/schemas/RecoveryPlan'
+        remote_mutation_performed:
+          type: boolean
+          const: false
+          title: Remote Mutation Performed
+      type: object
+      required:
+      - observation
+      - recovery
+      - remote_mutation_performed
+      title: Reconciliation
+    RecoveryPlan:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        provider:
+          type: string
+          title: Provider
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        evidence_validity:
+          type: string
+          enum:
+          - CURRENT_LOCAL_CHECK
+          - CONTINUITY_UNPROVEN
+          title: Evidence Validity
+        proposal:
+          items:
+            type: string
+          type: array
+          title: Proposal
+        execute_automatically:
+          type: boolean
+          const: false
+          title: Execute Automatically
+        does_not_authorize_dispatch:
+          type: boolean
+          const: true
+          title: Does Not Authorize Dispatch
+        same_key_evaluation:
+          $ref: '#/components/schemas/Admission'
+        residual_obligations:
+          items:
+            type: string
+          type: array
+          title: Residual Obligations
+        scope:
+          type: string
+          title: Scope
+      type: object
+      required:
+      - operation_id
+      - provider
+      - effect_knowledge
+      - evidence_validity
+      - proposal
+      - execute_automatically
+      - does_not_authorize_dispatch
+      - same_key_evaluation
+      - residual_obligations
+      - scope
+      title: RecoveryPlan
+    RecoveryResult:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        reclassified_attempts:
+          type: integer
+          title: Reclassified Attempts
+        orphaned_claim_recovered:
+          type: boolean
+          title: Orphaned Claim Recovered
+        effect_knowledge:
+          type: string
+          enum:
+          - UNKNOWN
+          - EFFECT_CONFIRMED
+          - CONFLICTING_EVIDENCE
+          title: Effect Knowledge
+        absence_proven:
+          type: boolean
+          const: false
+          title: Absence Proven
+        is_remote_cancellation:
+          type: boolean
+          const: false
+          title: Is Remote Cancellation
+      type: object
+      required:
+      - operation_id
+      - reclassified_attempts
+      - orphaned_claim_recovered
+      - effect_knowledge
+      - absence_proven
+      - is_remote_cancellation
+      title: RecoveryResult
+    SignedEnvelope:
+      properties:
+        payload:
+          additionalProperties: true
+          type: object
+          title: Payload
+        canonical_subset:
+          type: string
+          title: Canonical Subset
+        digest:
+          type: string
+          title: Digest
+        authenticator_type:
+          type: string
+          const: HMAC_SHA256_DEMO_ONLY
+          title: Authenticator Type
+        authenticator:
+          type: string
+          title: Authenticator
+        is_provider_signature:
+          type: boolean
+          const: false
+          title: Is Provider Signature
+      type: object
+      required:
+      - payload
+      - canonical_subset
+      - digest
+      - authenticator_type
+      - authenticator
+      - is_provider_signature
+      title: SignedEnvelope
+    Timeline:
+      properties:
+        operation_id:
+          type: string
+          title: Operation Id
+        events:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Events
+        attempts:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Attempts
+        observations:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Observations
+        decisions:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Decisions
+      type: object
+      required:
+      - operation_id
+      - events
+      - attempts
+      - observations
+      - decisions
+      title: Timeline
+  securitySchemes:
+    LocalDemoBearer:
+      type: http
+      scheme: bearer
+      description: Shared local demo token; not real authentication.

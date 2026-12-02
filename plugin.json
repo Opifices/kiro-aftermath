@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kiro-aftermath",
+  "version": "1.1.0-rc.1",
+  "description": "Reference Power: identify and reconcile external effects of Kiro agent actions (local demo only)",
+  "author": {
+    "name": "Kiro Aftermath Contributors"
+  },
+  "keywords": [
+    "kiro",
+    "recovery",
+    "mcp",
+    "effects",
+    "reconciliation"
+  ]
+}

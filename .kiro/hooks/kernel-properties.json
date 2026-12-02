@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "aftermath-kernel-property-regressions",
+      "description": "Run property regression tests when the retry or causal impact kernel changes.",
+      "trigger": "PostFileSave",
+      "matcher": "kiro_aftermath/(core|impact|evidence|contracts)\\.py$",
+      "action": {
+        "type": "command",
+        "command": "python -m pytest -q tests/test_properties_retry.py tests/test_properties_impact.py tests/test_final_release.py"
+      },
+      "timeout": 120
+    }
+  ]
+}

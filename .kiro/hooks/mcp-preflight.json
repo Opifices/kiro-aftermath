@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "aftermath-mcp-side-effect-preflight",
+      "description": "Warn about unprotected mutating MCP calls before Kiro sends them; never authorizes or certifies effects.",
+      "trigger": "PreToolUse",
+      "matcher": "@mcp",
+      "action": {
+        "type": "command",
+        "command": "python scripts/kiro_pretool_guard.py"
+      },
+      "timeout": 10
+    }
+  ]
+}

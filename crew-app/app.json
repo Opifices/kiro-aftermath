@@ -1,0 +1,14 @@
+{
+  "name": "aftermath-evidence-desk",
+  "version": "1.0.2",
+  "displayName": "Aftermath Evidence Desk",
+  "description": "Inspect local recovery handoffs, distinguish historical evidence from current proof, and prepare a safe incident-review prompt.",
+  "author": "Kiro Aftermath Contributors",
+  "license": "MIT",
+  "tags": ["incident-response", "agents", "recovery"],
+  "iconPath": "assets/icon.png",
+  "agents": ["agents/recovery-reviewer.json"],
+  "skills": ["skills/incident-review"],
+  "ui": {"entry": "dist/index.mjs", "pages": [{"route":"/apps/aftermath-evidence-desk","label":"Aftermath Evidence Desk","icon":"Shield"}], "sidebar":{"section":"Apps","order":20}},
+  "permissions": {"api": [], "events": [], "mcpTools": [], "storage": false, "cron": false, "network": false}
+}
