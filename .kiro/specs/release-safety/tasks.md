@@ -28,8 +28,8 @@ Related: [requirements](requirements.md), [design](design.md), [source README](.
 - [x] Distinguish current validity from historical effect and transport; detect tested unilateral receiver rollback and identity mismatches.
 - [x] Recover exact orphaned witness as uncertain; unsafe retry remains blocked.
 - [x] Bind executable contracts, type HTTP responses, expose full MCP inspection/recovery, owner-scoped inbox and separate signing key.
-- [x] Public fixed-scenario showcase and read-only Crew companion source/bundle; automated local checks.
-- [ ] Run actual Kiro and Crew host acceptance; publish real evidence and public deployment. Do not mark complete until verified.
+- [x] Historical 1.0 fixed-scenario web experiment (removed in 1.2) and read-only Crew companion.
+- [ ] Run actual Kiro and Crew host acceptance; publish real evidence and public test build. Do not mark complete until verified.
 
 ### v1.0.1 audit gates
 - [x] Bounded health probe and explicit scope; per-operation fail-closed regression.
@@ -42,20 +42,23 @@ Related: [requirements](requirements.md), [design](design.md), [source README](.
 - [x] Chromium stale preview, stale recovery/receipt, transport history and gateway error regressions.
 - [x] Crew deferred review controller regression tests and dist rebuild.
 - [x] Original v1.0.1 data pair reopened with stable identifiers and valid evidence.
-- [ ] Real Kiro/Crew host and MCP handshake; public deployment and entrant evidence remain unverified.
+- [ ] Real Kiro/Crew host and MCP handshake; public test build and entrant evidence remain unverified.
 
 ### v1.0.3 adversarial-audit gates
 - [x] Operational witness, binding cardinality, revision membership, storage, handoff, late transport, attempt order and recovery-plan regressions.
 - [x] Chromium snapshot-null preview, plan and receipt interleavings.
 - [x] Legacy v100 source-created stores verified without destructive migration.
-- [ ] Live Kiro/Crew host, SDK handshake and public deployment remain unverified.
-
-### 1.1.1 judge-readiness gates
-- [x] Public showcase HTTP contract: parametrized TestClient assertions against POST /api/run/{kind} for unsafe, idempotent and rollback covering scope, provider, SAME_KEY verdict, single observed effect, EFFECT_CONFIRMED and rollback CONTINUITY_UNPROVEN refusal without authorization (`tests/test_judge_showcase_contract.py`).
+- [ ] Live Kiro/Crew host, SDK handshake and public test build remain unverified.
 
 ### 1.1 RC verification gates
 - [x] All eight inspection-validity orders, 720 admission combinations, eight targeted policy mutants.
 - [x] Receiver types and claim integrity; aggregate ownership and membership; metadata and signing; strict Crew import.
 - [x] Six independent abrupt process exits and receiver write-lock test.
 - [x] Baseline and new Python/Node tests; socket HTTP API, DOM bridge, wheel and legacy pair checks.
-- [ ] Full-product coverage/mutation campaign, actual browser navigation (blocked in authoring environment), SDK MCP, live Kiro/Crew and public deployment.
+- [ ] Full-product coverage/mutation campaign, actual browser navigation (blocked in authoring environment), SDK MCP, live Kiro/Crew and public test build.
+
+### Native edition 1.2 RC1
+- [x] Remove standalone public web simulator and deployment entry points.
+- [x] Native Crew app backend with signed owner-scoped GET routes, same local gateway, and SDK reviewer draft.
+- [x] Preserve offline handoff inspection and original engine.
+- [ ] Verify updated Crew 1.1.1 inside actual host. Prior RC1 IDE/MCP and Crew 1.0.2 results are documented in the development log.

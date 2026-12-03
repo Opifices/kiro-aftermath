@@ -1,4 +1,17 @@
+## 1.2 RC1 — judge build revision 2
+
+- Add documented Power activation instructions and portable local setup; optional no-LLM shared-gateway sample.
+- Evidence Desk 1.1.1: searchable full operation IDs and bounded principal replay protection.
+- Recovery engine and bundled wheel unchanged; real host acceptance still pending.
+
 # Changelog
+
+## 1.2.0rc1 — Native Kiro edition
+
+- Retire the separate public web showcase and its deployment files. The local diagnostic remains.
+- Crew 1.1.0 adds host-managed signed owner GET adapter to the same gateway, native operation inspection and a reviewer draft through the App SDK.
+- Preserve MCP 1.x dependency pin verified by the entrant. No change to recovery policy or storage schema.
+- Document historical actual Kiro use and new host acceptance pending.
 
 ## 1.1.0rc1 — Coherent decision context (release candidate)
 

@@ -72,3 +72,11 @@ WHEN an operator resumes an existing operation from its UUID, THE SYSTEM SHALL N
 - Every response-level inspection participates in conservative reduction; plan decisions share a frozen context. No invalid-to-valid upgrade within one response.
 - Receiver fields and claims must be valid and scope-consistent. Ownership is rechecked on aggregate reads; original membership must be verifiable before a positive completeness summary.
 - Legacy missing witnesses remain explicitly unverified, never backfilled. Validate persisted timestamp syntax, checkpoint shapes and signing material. Document error states and strict offline JSON import.
+
+## Native integration acceptance (1.2 RC1)
+
+- The Crew app SHALL use the supported host App SDK and a host-managed local read-only backend, never a cloned Kiro interface.
+- It SHALL display operations from the same gateway as Kiro IDE and distinguish a current read from historical evidence.
+- It SHALL reject unauthenticated and non-owner proxy requests, restrict routes to fixed GETs, and transfer no dispatch authority.
+- It SHALL open a reviewer draft with explicit `autoSend: false`; no automatic agent turn.
+- The downloadable test build SHALL work locally without a hosted web simulator. Actual host acceptance remains required.

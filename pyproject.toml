@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kiro-aftermath-reference"
-version = "1.1.0rc1"
+version = "1.2.0rc1"
 description = "Local evidence-driven recovery for simulated Kiro agent actions"
 requires-python = ">=3.11"
 dependencies = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1", "pydantic>=2,<3"]
@@ -12,13 +12,11 @@ dependencies = ["fastapi>=0.110,<1", "uvicorn>=0.27,<1", "pydantic>=2,<3"]
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "httpx>=0.26,<1", "jsonschema>=4,<5", "PyYAML>=6,<7"]
 mcp = ["mcp>=1.10,<2", "httpx>=0.26,<1"]
-showcase = ["httpx>=0.26,<1"]
 browser = ["playwright>=1.54,<2", "httpx>=0.26,<1"]
 
 [project.scripts]
 kiro-aftermath-api = "kiro_aftermath.cli:main"
 kiro-aftermath-mcp = "kiro_aftermath.mcp_bridge:main"
-kiro-aftermath-showcase = "kiro_aftermath.showcase:main"
 
 [tool.setuptools.packages.find]
 include = ["kiro_aftermath*"]

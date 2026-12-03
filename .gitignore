@@ -19,3 +19,5 @@ data/
 .kiro/settings/mcp.json
 !crew-app/ui/dist/
 !crew-app/ui/dist/index.mjs
+
+.aftermath-judge/

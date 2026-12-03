@@ -1,24 +1,18 @@
-# Live Kiro acceptance — entrant must execute
+# Native host acceptance — 1.2 RC1
 
-Install `.[test,mcp]`, launch the local gateway and open the repo in Kiro. Use the root Power or generated workspace MCP config, not both. Check that the actual host discovers all 19 tools. Use the same `local-tenant` / `local-developer` in the console and MCP; defaults match. Do not use real credentials.
+Prior entrant evidence (1.1 RC1): MCP SDK 1.30.0, Kiro IDE 1.4.154 discovered 19 tools, six real MCP calls on a non-idempotent simulated receiver, steering and PreToolUse hook, real Kiro-authored tests; Crew 0.14.0 installed Evidence Desk 1.0.2 and ran the reviewer once. See [development evidence](hackathon/KIRO_DEVELOPMENT_LOG.md). These are historical results, not a claim that the new Crew backend has run on the host.
 
-Paste into Kiro:
+## One native end-to-end acceptance
 
-> Use Aftermath tools only. Prepare MOCK_UNSAFE effect.create with unique business ID kiroween-live-001 and payload {"service":"checkout","revision":42}. Dispatch INITIAL with simulate_timeout_after_commit=true. Inspect effect knowledge. Preview SAME_KEY, explain the decision without bypassing it, request an observation and propose recovery. Do not retry if blocked. Report operation_id and evidence validity. Then create a read-only handoff. Repeat with a distinct ID using MOCK_IDEMPOTENT, exercising the admitted same-key retry before observation. Do not make any real external calls.
+1. Back up both original databases. Use the [isolated judge setup](../START_HERE.md) to install and start the candidate on loopback, with a separate pair of judge databases. Never delete existing evidence.
+2. Open the repository in Kiro. Import the generated Power folder as printed by setup. Do not register a second workspace MCP. Confirm 19 discovered tools.
+3. In Kiro chat, with manual approvals, use the following prompt once (one LLM turn, user-authorized credits):
 
-Expected: transport timeout with UNKNOWN; unsafe retry blocked; independent observation confirms one effect; proposal requires verification of obligations; idempotent same-key retry preserves one effect. Open inbox in browser; inspect identical operation ID and export handoff. Test read-only inspection; no authority transfer.
+> Use only Aftermath MCP tools. Prepare a MOCK_UNSAFE effect.create with a fresh unique business ID beginning native-judge-demo and payload {"amount_minor":4200,"currency":"USD"}. Dispatch INITIAL once with simulate_timeout_after_commit=true. Inspect effect knowledge, preview SAME_KEY without executing a second dispatch, request observation, and propose recovery. Report the operation ID. Do not call real providers or retry.
 
-Open `.kiro/specs/release-safety`, use Kiro to work on a genuine test/documentation or code improvement, and record actual prompts, spec/task updates, diff and test results. Confirm hook loading and trigger the property hook by saving a matching source file; exercise guard with synthetic input only. Capture real screenshots or screen recording. Record Kiro version/date, tool invocation, output and any changes in [development log](hackathon/KIRO_DEVELOPMENT_LOG.md). A configuration file or this prompt alone is not evidence of use.
+Expected: CHANNEL_TIMEOUT; UNKNOWN; NEED_OBSERVATION and dispatch_authorized false; EFFECT_CONFIRMED/ONE; proposal to verify obligations and continue with existing effect, with retry BLOCK. Use a fresh business ID on each new run.
+4. Install/enable `crew-app/` 1.1.1 in local Crew 0.14.0 and sign in as the local dashboard owner. Refresh operations, select the exact ID returned by Kiro. The same operation must be present. Confirm plan knowledge EFFECT_CONFIRMED, validity CURRENT_LOCAL_CHECK, retry preview BLOCK, authority NONE and timeline showing the observed effect. No new dispatch or observation should appear. Verify the app backend has a successful health check, and inspect owner-authenticated GETs; do not weaken authorization if the host refuses them.
+5. Click Open reviewer draft. Confirm the actual native chat selects `aftermath-recovery-reviewer`, stages the exact generated message, and does not send automatically. Send once only if explicitly authorized. Verify no tool execution and no mutation authority. Save a screenshot of the real native host, report outcome and credits. If host rejects the backend/launcher, record failure instead of claiming acceptance.
+6. Optional: export a current handoff using the existing local diagnostic page or MCP tool. Test offline import match/mismatch and expired launch refusal; no LLM turn needed.
 
-## Recorded entrant execution status (post-RC1 local sessions)
-
-- **Completed locally (Windows 10, Python 3.13.9, `mcp==1.30.0` with `mcp>=1.10,<2`):**
-  - **MCP SDK smoke:** `scripts/mcp_smoke.py` passed (`19` tools discovered, `5` smoke calls).
-  - **Kiro IDE `1.4.154` connection & `MOCK_UNSAFE` recovery demo:** workspace `.kiro/settings/mcp.json` connected `aftermath` (`19 tools`), read `aftermath_list_operations`, loaded `recovery-safety.md` steering, triggered `PreToolUse` hook `aftermath-mcp-side-effect-preflight`, and ran the 6-step `MOCK_UNSAFE` recovery flow (`kiro-live-demo-03e6058f` / `8c7c0746-7dd7-4c6c-aa49-728335534638`: `CHANNEL_TIMEOUT`, `UNKNOWN`, `SAME_KEY` `NEED_OBSERVATION`, `EFFECT_CONFIRMED`/`ONE`, `CONTINUE_WITH_EXISTING_EFFECT`, `does_not_authorize_dispatch: true`), verified by resuming read-only in `/demo`.
-  - **Kiro IDE `1.4.154` development task:** added task `1.1.1 judge-readiness gates` to `.kiro/specs/release-safety/tasks.md` and `tests/test_judge_showcase_contract.py` (`20` passing `FastAPI TestClient` contract tests, run separately from the `247` RC1 baseline suite).
-  - **Kiro Crew `0.14.0` acceptance:** installed `crew-app/` (`aftermath-evidence-desk` `1.0.2`), validated real `/demo` handoff (`MATCH`, `NOT EXPIRED`, `HMAC NOT_VERIFIED`, `Mutation authority NONE`), tampered `operation_id` (`MISMATCH`), and executed `aftermath-recovery-reviewer` once (`0,09 créditos`, read-only recommendation).
-- **Still pending:**
-  - Running the full `MOCK_IDEMPOTENT` recovery flow from Kiro IDE chat (only `MOCK_UNSAFE` was run in Kiro IDE; not all 19 MCP tools were invoked).
-  - Triggering the `PostFileSave` property hook (`kernel-properties.json`) via a source save on `core.py`/`impact.py`, and exercising the `PreToolUse` guard with a synthetic failing case.
-  - Integrated full `pytest` run (`247` baseline + `20` new tests) and resynchronizing `MANIFEST.sha256` / `release/` wheel.
-  - Public repository/URL publication and final Devpost submission.
+The old public web service is not part of this test build. Do not open the gateway to the Internet. The project still uses simulated receivers, not real financial or cloud APIs.

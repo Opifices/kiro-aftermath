@@ -2,7 +2,7 @@
 
 Run the full gateway on loopback only. Its development bearer and identity headers are not production authentication. Anyone with local access and the shared bearer can impersonate a demo principal. Use only synthetic payloads. The separate default signing key is stored locally in the ledger; an optional distinct environment override is supported. Never publish the key, databases, `.env`, or raw gateway. HMAC verifies local document integrity to the source holding the key; no third-party or vendor signature is implied.
 
-For an Internet-facing demonstration, use only `kiro-aftermath-showcase` or the supplied Dockerfile. It accepts three fixed synthetic scenarios, uses temporary databases and limits concurrent runs; add hosting-level TLS, rate limits and resource quotas. The Crew companion performs offline digest and expiry checks, not signature authentication.
+No Internet-facing Aftermath service is included. Keep the local gateway on loopback, use synthetic data, and install Evidence Desk only in a personal local Crew. The app backend validates Crew owner-session signatures and forwards only fixed GET operations; it does not expose the demo bearer or support dispatch. This does not turn the local demo identity into production IAM.
 
 Archive the old pair of SQLite databases before upgrading. No migration from v0.6/v0.7 is provided. Restore or repair only with independent provenance; never delete a witness to bypass admission. A coordinated rollback or malicious rewrite of both stores is outside the guarantee. Report issues privately to the repository owner before publishing an exploit against a live deployment.
 

@@ -1,14 +1,53 @@
 {
   "name": "aftermath-evidence-desk",
-  "version": "1.0.2",
+  "version": "1.1.1",
   "displayName": "Aftermath Evidence Desk",
-  "description": "Inspect local recovery handoffs, distinguish historical evidence from current proof, and prepare a safe incident-review prompt.",
+  "description": "Review operations from the local Aftermath gateway or historical handoffs, then open a native read-only Crew reviewer draft.",
   "author": "Kiro Aftermath Contributors",
   "license": "MIT",
-  "tags": ["incident-response", "agents", "recovery"],
+  "tags": [
+    "incident-response",
+    "agents",
+    "recovery"
+  ],
   "iconPath": "assets/icon.png",
-  "agents": ["agents/recovery-reviewer.json"],
-  "skills": ["skills/incident-review"],
-  "ui": {"entry": "dist/index.mjs", "pages": [{"route":"/apps/aftermath-evidence-desk","label":"Aftermath Evidence Desk","icon":"Shield"}], "sidebar":{"section":"Apps","order":20}},
-  "permissions": {"api": [], "events": [], "mcpTools": [], "storage": false, "cron": false, "network": false}
+  "agents": [
+    "agents/recovery-reviewer.json"
+  ],
+  "skills": [
+    "skills/incident-review"
+  ],
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/aftermath-evidence-desk",
+        "label": "Aftermath Evidence Desk",
+        "icon": "Shield"
+      }
+    ],
+    "sidebar": {
+      "section": "Apps",
+      "order": 20
+    }
+  },
+  "permissions": {
+    "api": [
+      "/apps/aftermath-evidence-desk/api/operations"
+    ],
+    "events": [],
+    "mcpTools": [],
+    "storage": false,
+    "cron": false,
+    "network": false
+  },
+  "minKiroCrewVersion": "0.14.0",
+  "backend": {
+    "entryPoint": "backend/server.py",
+    "type": "python",
+    "port": "auto",
+    "healthCheck": "/health",
+    "routes": "/api/apps/aftermath-evidence-desk",
+    "signedPrincipal": true
+  }
 }

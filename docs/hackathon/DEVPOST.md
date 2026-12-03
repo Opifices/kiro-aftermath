@@ -1,33 +1,22 @@
-# Devpost draft — complete bracketed fields before submitting
+# Devpost draft — complete and verify before submitting
 
-**Project:** Kiro Aftermath — The Recovery Layer for Agent Actions
+**Project:** Kiro Aftermath — Recovery for Agent Actions
 
 **Tagline:** You can rewind your code. You cannot rewind the world.
 
 **Category:** Frankenstein
 
 ## Inspiration
-
-AI coding agents can make requests whose external effects outlive their conversation or code checkpoint. When the acknowledgement disappears, a retry can silently duplicate a deployment, refund or other effect. Unknown is not failed. We wanted to give agents and humans an explicit, evidence-driven recovery workflow.
+An agent can lose the acknowledgement to an external action that actually succeeded. Treating UNKNOWN as FAILED can duplicate a deployment, refund or other effect. Aftermath explores evidence-driven recovery for actions that survive code checkpoints.
 
 ## What it does
-
-Aftermath prepares a stable operation identity, durably records possible sends, evaluates retries against an executable receiver contract, independently observes the simulated receiver, and explains the next safe recovery action. The Ghost Operations Console shows transport status, historical evidence and validity separately. The public showcase lets judges run three isolated experiments without credentials. A read-only optional Crew companion inspects exported historical handoffs.
-
-## How it works
-
-Python/FastAPI, two independent SQLite stores, immutable built-in contracts, restricted canonical JSON, MCP and a lightweight browser UI. The unsafe mock blocks uncertain retry, the idempotent mock deduplicates the same key, and the history-loss scenario invalidates historical confirmation. The gateway re-evaluates admission at dispatch. Local evidence receipts and handoffs are not provider attestations or authority tokens.
+Aftermath is a Kiro Power/MCP integration with a local recovery gateway. It prepares stable identity, records possible sends, evaluates retries against executable receiver contracts, observes a separate simulated receiver and proposes a safe next action. The native Crew Evidence Desk is designed to inspect the same local operations and open a specialist reviewer draft without transferring mutation authority. Its historical handoff importer checks digest consistency and expiration, not provider authentication.
 
 ## How we used Kiro
+In recorded RC1 sessions, Kiro IDE 1.4.154 discovered 19 MCP tools, activated steering and PreToolUse, completed a six-tool recovery flow, and authored a regression test task that passed 20 tests. Kiro Crew 0.14.0 installed Evidence Desk 1.0.2 and ran its read-only reviewer. The details are in the development log. [Add the new 1.1.1 Crew app and native draft acceptance only once actually performed; explain what happened in your own words.]
 
-[Insert truthful personal account of actual Kiro Specs, steering, hooks, MCP/Power and code changes; link or show recorded evidence from the development log. This draft must not be submitted with a placeholder or unverified claims.]
+## How it works / limitations
+One FastAPI gateway, independent SQLite ledger and receiver stores, pure conservative admission policy, MCP stdio, native Crew SDK and narrowly scoped read-only backend. Both receivers are simulated. No live vendor calls, production authorization, universal exactly-once guarantee or claim of current vendor proof. The public test build runs locally; no hosted copy of the Kiro UI.
 
-## Challenges and accomplishments
-
-A central challenge was separating transport uncertainty, receiver evidence and validity after storage failure. The project includes regression tests for restored receiver snapshots, orphaned send witnesses and contradictory observations, alongside concurrency/property tests. The working engine and showcase are scoped to simulated receivers; they do not execute real external operations or claim universal exactly-once semantics.
-
-## What's next
-
-Conformance-tested real provider adapters, authenticated authorization and externally anchored continuity. For now the implementation is deliberately narrow and testable.
-
-**Links:** [public GitHub] · [public showcase] · [public YouTube demo under three minutes] · [published blog] · [social post, if eligible] · [separate Crew GitHub, only after host acceptance].
+## Try it
+[Public test-build release URL] · https://github.com/Opifices/kiro-aftermath · [Independent public Crew repository] · [Public YouTube video] · [Eligible bonus links]. Provide English setup instructions and retain free access. Do not submit placeholders.

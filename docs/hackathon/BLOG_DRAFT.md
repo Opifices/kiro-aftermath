@@ -6,7 +6,7 @@ When an AI agent invokes an external tool, the receiver may complete the action 
 
 The local engine records a durable intent and possible-send barrier, pins an executable receiver contract, and admits retries only under the supported guarantees. Independent observations distinguish transport uncertainty from effect knowledge. Historical confirmation can become unusable when receiver history disappears.
 
-The Ghost Operations Console compares a naive retry producing two simulated effects with protected strategies producing one. Our fault-injection tests include receiver snapshot restoration, contradictory observations and an orphaned witness. These are bounded simulation results, not claims about real payment providers.
+The native recovery workflow records one simulated effect after a lost acknowledgement and refuses an unsafe repeat. Our fault-injection tests include receiver snapshot restoration, contradictory observations and an orphaned witness. These are bounded simulation results, not claims about real payment providers.
 
 ### My Kiro development experience
 
@@ -14,6 +14,6 @@ The Ghost Operations Console compares a naive retry producing two simulated effe
 
 ### Try it
 
-[Public repository] · [public showcase] · [public demo video].
+[Public repository] · [public downloadable test build] · [public demo video].
 
 Publish on a third-party public blogging site, retain the explicit “Kiroween 2026” mention and enter the actual URL in Devpost. Check the rules before publishing.

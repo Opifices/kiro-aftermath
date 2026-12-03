@@ -6,7 +6,6 @@ import pytest
 from fastapi.testclient import TestClient
 from kiro_aftermath.app import create_app
 from kiro_aftermath.db import connect
-from kiro_aftermath.showcase import app as showcase, run_scenario
 from kiro_aftermath.core import canonical_bytes
 from test_v07_recovery import prepare, dispatch, observe, open_client, BODY, HEADERS
 
@@ -115,23 +114,6 @@ def test_inbox_and_denial_log(client):
     assert client.get('/v1/operations').json()['operations'][0]['operation_id']==op
     assert not client.get('/v1/operations',headers={'X-Principal':'bob'}).json()['operations']
     assert any(d['verdict']!='ADMIT' for d in client.get(f'/v1/operations/{op}/timeline').json()['decisions'])
-
-
-@pytest.mark.parametrize('kind',['unsafe','idempotent','rollback'])
-def test_public_scenarios(kind):
-    r=run_scenario(kind)
-    assert r['scope']=='EPHEMERAL_SIMULATOR_ONLY'
-    assert len(r['stages'])>=5 and len(r['comparisons'])==3
-    assert r['stages'][3]['status']=='EFFECT_CONFIRMED'
-    if kind=='rollback': assert r['stages'][-1]['status']=='CONTINUITY_UNPROVEN'
-
-
-def test_public_showcase_exposes_no_raw_gateway():
-    with TestClient(showcase) as c:
-        assert c.get('/').status_code==200
-        assert c.post('/v1/actions/dispatch',json={}).status_code==404
-        assert c.get('/v1/operations').status_code==404
-        assert c.post('/api/run/custom',json={}).status_code==422
 
 
 def test_signing_key_separate_and_persistent(tmp_path,monkeypatch):

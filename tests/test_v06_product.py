@@ -116,8 +116,8 @@ def test_pretool_hook_fails_closed_on_corrupted_event():
 
 def test_version_is_consistent_between_manifest_api_and_package(client):
     project=json.loads((ROOT/'plugin.json').read_text())
-    assert project['version']=='1.1.0-rc.1'
+    assert project['version']=='1.2.0-rc.1'
     assert not (ROOT/'power').exists()
-    assert client.get('/healthz').json()['version']=='1.1.0rc1'
-    assert client.get('/openapi.json').json()['info']['version']=='1.1.0rc1'
+    assert client.get('/healthz').json()['version']=='1.2.0rc1'
+    assert client.get('/openapi.json').json()['info']['version']=='1.2.0rc1'
     assert '/v1/demo/contrast' in client.get('/openapi.json').json()['paths']

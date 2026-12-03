@@ -1,25 +1,22 @@
-# Executable architecture
+# Executable architecture — native edition
 
-One gateway and recovery engine, two principal interfaces (Kiro MCP/Power and Ghost Operations Console). The public showcase calls the same gateway in isolated temporary stores; the optional Crew companion reads exported documents offline.
+One local recovery gateway, one ledger and two Kiro-native surfaces: IDE Power/MCP and Crew Evidence Desk. The Crew app's own host-managed backend forwards only fixed read routes to the same loopback gateway. The `/demo` browser UI is a diagnostic only; there is no separate hosted experiment engine.
 
 ```mermaid
 flowchart TD
-  K[Kiro MCP] --> A[FastAPI gateway]
-  U[Ghost Operations Console] --> A
-  S[Public fixed-scenario showcase] --> A
-  A --> C[Identity and executable contract]
-  A --> R[Admission kernel]
+  K[Kiro IDE Power / MCP] --> A[Local FastAPI gateway]
+  U[Local diagnostic] --> A
+  C[Crew Evidence Desk] --> P[Crew SDK / signed host proxy]
+  P --> B[Read-only app backend]
+  B --> A
+  A --> R[Admission and evidence engine]
   R --> L[SQLite ledger]
-  R --> W[Independent receiver witness]
-  W --> D[Durable local send barrier]
-  D --> P[Mock receiver]
-  P --> E[Evidence validator]
-  E --> L
-  L --> H[Recovery plan and historical handoff]
-  H --> O[Optional Crew Evidence Desk]
+  R --> M[Independent mock receiver]
+  C --> D[Native reviewer draft]
+  D --> H[Read-only Crew reviewer]
 ```
 
-`app.py` orchestrates transactions and API calls. `core.py` defines restricted canonical JSON and retry predicates; `contracts.py` pins two built-in contracts; `providers.py` owns the independent mock receiver; `evidence.py` validates exact identity and projects history; `db.py` defines v100 storage; `impact.py` classifies caller-supplied dependency graphs; `responses.py` defines HTTP contracts; `mcp_bridge.py` maps tools to HTTP; `showcase.py` runs fixed ephemeral experiments. The UI is plain JavaScript with no external assets.
+`app.py` orchestrates transactions. `core.py`, `contracts.py`, `providers.py`, `evidence.py`, `decision.py` and `db.py` define the unchanged recovery engine. `mcp_bridge.py` maps 19 tools to HTTP. `crew-app/backend/server.py` verifies the documented Crew proxy signature and owner-session claim, and projects GET-only data without exposing the local bearer. The Crew UI uses host SDK and React, and stages (never sends) a reviewer message. The plan and historical timeline are separate reads. Neither host access nor digest match proves vendor authenticity.
 
 Initial dispatch acquires a receiver witness, persists a local admitted decision and `MAY_HAVE_BEEN_SENT` in a transaction, commits, then contacts the receiver. A failure between witness and local commit may strand the witness. Explicit recovery reconstructs an uncertain attempt only when its exact witness and continuity can be checked; it does not prove no send. The admission decision is evaluated again at dispatch. A late worker cannot overwrite a reclassified send barrier. Observations use receiver revision and exact effect sets, not arrival timestamps. Reads of knowledge distinguish historical evidence from the current local validity check; plans and receipts cannot treat known-invalid history as current proof.
 

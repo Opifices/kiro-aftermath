@@ -1,190 +1,129 @@
 {
-  "version": "1.1.0rc1",
+  "version": "1.2.0rc1",
   "status": "RELEASE_CANDIDATE",
   "scope": "LOCAL_SIMULATOR_ONLY",
   "python": "3.13.5",
-  "tests": {
-    "runtime": {
-      "passed": 247,
+  "current_checks": {
+    "python_tests": {
+      "passed": 252,
       "failed": 0,
-      "seconds": 31.44,
-      "prior_cases": 198,
-      "new_cases": 49
+      "seconds": 27.29,
+      "prior_retained": 243,
+      "new": 9,
+      "removed_public_showcase_tests": 4
     },
-    "initial_30_regressions_on_v103": {
-      "passed": 7,
-      "failed": 23
-    },
-    "crew_javascript": {
-      "passed": 13,
+    "crew_node": {
+      "passed": 18,
       "failed": 0,
-      "scope": "Node unit/controller tests; not React/Crew host"
+      "scope": "parser, controller and draft contract; not actual host React"
     },
-    "policy": {
-      "abstract_admission_combinations": 720,
-      "inspection_validity_combinations": 8,
-      "targeted_mutants_detected": 8,
-      "isolated_module_coverage": {
-        "statements": 50,
-        "covered_statements": 50,
-        "branch_destinations": 22,
-        "covered_branch_destinations": 22
-      },
-      "whole_suite_coverage": "TIMEOUT; not measured"
-    },
-    "faults": "PASS six independent abrupt process exits, both contracts, three boundaries; real SQLite receiver write lock",
-    "chromium": "PASS real DOM and FastAPI in-process bridge; actual socket browser navigation attempted, blocked ERR_BLOCKED_BY_ADMINISTRATOR",
-    "socket_http": "PASS Uvicorn + HTTPX on loopback; both providers, prepare/dispatch/plan/observe/deny and assets",
-    "api_contract": "PASS 22 typed paths, generated OpenAPI equality and 404/410/411/413 assertions",
-    "mcp_registration": "PASS 19 unique registrations and mocked HTTP/SDK regressions; real SDK missing",
-    "contracts": "2 executable pinned simulator contracts",
-    "public_showcase": "PASS three scenarios and isolation checks; also from installed wheel",
-    "wheel": "PASS built, installed in independent target, prior-version pair probes and showcase passed; 20 packaged files byte-for-byte identical",
-    "store_compatibility": "PASS installed RC opened source-created v1.0.0/1.0.1/1.0.2/1.0.3 pairs; five identity fields, 3 attempts, valid evidence and handoff preserved; retry blocked; legacy membership unverified"
+    "api_artifacts": "PASS 22 paths, 19 MCP registrations, 2 contracts",
+    "native_adapter_socket": "PASS real loopback gateway and app backend; synthetic signed owner requests; same operation, unsigned/non-owner/mutation refused, exactly one dispatch",
+    "http_smoke": "PASS actual Uvicorn local HTTP, both providers",
+    "ledger_loss_demo": "PASS one effect, retry refused",
+    "targeted_policy_mutations": "PASS 8 mutants, 720 combinations plus reductions",
+    "wheel": "PASS built, no showcase module or entrypoint, MCP <2 metadata; installed in independent target"
   },
-  "ledger_loss_demo": {
-    "scope": "LOCAL_SIMULATION_ONLY",
-    "original_dispatch": "CHANNEL_TIMEOUT",
-    "ledger_reconstructed": true,
-    "same_correlation": true,
-    "dispatch_http_status": 409,
-    "reason": "LEDGER_CONTINUITY_UNPROVEN",
-    "effect_knowledge": "UNKNOWN",
-    "historical_knowledge": "EFFECT_CONFIRMED",
-    "evidence_validity": "CONTINUITY_UNPROVEN",
-    "remote_effects": 1
-  },
-  "dependency_versions": {
-    "fastapi": "0.128.2",
-    "uvicorn": "0.48.0",
-    "pydantic": "2.13.5",
-    "httpx": "0.28.1",
-    "pytest": "9.0.2",
-    "starlette": "0.50.0",
-    "playwright": "1.57.0",
-    "PyYAML": "6.0.3"
-  },
-  "not_verified_note": "The not_verified list above records what was unverified during the original 1.1.0rc1 release build (Python 3.13.5). Subsequent local Windows 10 (Python 3.13.9) verification sessions are recorded separately in entrant_verification below without merging test counts.",
-  "not_verified": [
-    "real Kiro host and actual Kiro development history",
-    "real MCP SDK handshake (dependency unavailable)",
-    "real Crew/React host",
-    "actual Chromium socket navigation (blocked by environment)",
-    "Docker image/public deployment",
-    "cross-platform CI execution",
-    "dependency vulnerability scan",
-    "whole-product coverage/mutation score or exhaustive process crash/lock matrix",
-    "real external adapters and production security",
-    "coordinated rollback or complete arbitrary corruption detection",
-    "public submission/eligibility and secondary prize evidence"
-  ],
-  "entrant_verification": {
-    "recorded_at": "2026-12-02",
-    "environment": "Windows 10 Pro (10.0.19045 x64), Python 3.13.9",
-    "scope_note": "Counts and runs below are subsequent isolated mission checks and are NOT summed with the 247 RC1 baseline tests above. Orchestration/documentation checks were performed with Antigravity + Gemini; host actions were executed directly inside Kiro IDE and Kiro Crew.",
-    "mission_01b_mcp_sdk": {
-      "status": "PASS",
-      "mcp_constraint": "mcp>=1.10,<2",
-      "mcp_sdk_version": "1.30.0",
-      "prior_failure_with_mcp_2_3_0": "ModuleNotFoundError: mcp.server.fastmcp removed in mcp 2.x",
-      "pip_check": "No broken requirements found.",
-      "smoke_script": "scripts/mcp_smoke.py",
-      "tools_discovered": 19,
-      "tools_invoked_in_smoke": 5,
-      "exit_code": 0
-    },
-    "mission_02_kiro_host": {
-      "status": "PASS",
-      "kiro_ide_version": "1.4.154",
-      "mcp_server_status": "Connected (19 tools)",
-      "tool_invoked": "aftermath_list_operations",
-      "response": {"operations": [], "limit": 100},
-      "steering_loaded": "recovery-safety.md",
-      "hook_triggered": "aftermath-mcp-side-effect-preflight (PreToolUse)",
-      "estimated_credits_used": 0.06
-    },
-    "mission_03_kiro_development": {
-      "status": "PASS",
-      "kiro_ide_version": "1.4.154",
-      "files_changed": [
-        "tests/test_judge_showcase_contract.py",
-        ".kiro/specs/release-safety/tasks.md"
-      ],
-      "spec_task_added": "1.1.1 judge-readiness gates",
-      "pytest_command": ".venv\\Scripts\\python.exe -m pytest -q tests/test_judge_showcase_contract.py",
-      "new_tests_passed_in_kiro": 20,
-      "new_tests_seconds_in_kiro": 13.48,
-      "new_tests_passed_standalone_powershell": 20,
-      "new_tests_seconds_standalone_powershell": 14.04,
-      "notes": "Initial inline PowerShell probe syntax/quoting errors were self-resolved by Kiro via temporary probe scripts that Kiro deleted before finishing.",
-      "estimated_credits_used": 1.21
-    },
-    "mission_04_04b_kiro_crew": {
-      "status": "PASS",
-      "kiro_crew_version": "0.14.0",
-      "crew_app_name": "aftermath-evidence-desk",
-      "crew_app_version": "1.0.2",
-      "authentic_handoff_check": {
-        "digest_consistency": "MATCH",
-        "expiry": "NOT EXPIRED",
-        "snapshot_knowledge": "EFFECT_CONFIRMED",
-        "historical_knowledge": "EFFECT_CONFIRMED",
-        "validity_at_issuance": "CURRENT_LOCAL_CHECK",
-        "hmac_authentication": "NOT_VERIFIED",
-        "mutation_authority": "NONE"
+  "previous_rc1_authoring_checks": {
+    "version": "1.1.0rc1",
+    "status": "RELEASE_CANDIDATE",
+    "scope": "LOCAL_SIMULATOR_ONLY",
+    "python": "3.13.5",
+    "tests": {
+      "runtime": {
+        "passed": 247,
+        "failed": 0,
+        "seconds": 31.44,
+        "prior_cases": 198,
+        "new_cases": 49
       },
-      "tampered_operation_id_check": {
-        "digest_consistency": "MISMATCH",
-        "review_prompt": "Do not rely on this handoff. Obtain a fresh document from the local source and verify it there."
+      "initial_30_regressions_on_v103": {
+        "passed": 7,
+        "failed": 23
       },
-      "reviewer_agent": "aftermath-recovery-reviewer",
-      "reviewer_executions": 1,
-      "reviewer_tool_mutations": 0,
-      "reviewer_credits_observed": "0,09 créditos (14s)",
-      "reviewer_outcome": "Read-only review distinguishing unkeyed digest consistency from HMAC authentication and snapshot freshness, requesting fresh vendor-side read-only evidence, and refusing dispatch."
-    },
-    "mission_05_kiro_recovery_demo": {
-      "status": "PASS",
-      "kiro_ide_version": "1.4.154",
-      "provider": "MOCK_UNSAFE",
-      "business_operation_id": "kiro-live-demo-03e6058f",
-      "operation_id": "8c7c0746-7dd7-4c6c-aa49-728335534638",
-      "manual_tool_approvals": 6,
-      "tools_invoked": [
-        "aftermath_prepare_effect",
-        "aftermath_request_dispatch",
-        "aftermath_inspect_effect",
-        "aftermath_preview_action",
-        "aftermath_request_observation",
-        "aftermath_propose_recovery"
-      ],
-      "observed_flow": {
-        "dispatches": 1,
-        "transport_state": "CHANNEL_TIMEOUT",
-        "post_dispatch_knowledge": "UNKNOWN",
-        "same_key_preview_verdict": "NEED_OBSERVATION",
-        "same_key_dispatch_authorized": false,
-        "observation_outcome": "EFFECT_CONFIRMED",
-        "multiplicity": "ONE",
-        "observed_count": 1,
-        "coverage": "SIMULATOR_ONLY",
-        "authentic_vendor_attestation": false,
-        "recovery_proposal": [
-          "VERIFY_BUSINESS_OBLIGATIONS",
-          "CONTINUE_WITH_EXISTING_EFFECT"
-        ],
-        "does_not_authorize_dispatch": true,
-        "embedded_same_key_verdict": "BLOCK"
+      "crew_javascript": {
+        "passed": 13,
+        "failed": 0,
+        "scope": "Node unit/controller tests; not React/Crew host"
       },
-      "console_read_only_resume_verified": true,
-      "estimated_credits_used": 0.45
+      "policy": {
+        "abstract_admission_combinations": 720,
+        "inspection_validity_combinations": 8,
+        "targeted_mutants_detected": 8,
+        "isolated_module_coverage": {
+          "statements": 50,
+          "covered_statements": 50,
+          "branch_destinations": 22,
+          "covered_branch_destinations": 22
+        },
+        "whole_suite_coverage": "TIMEOUT; not measured"
+      },
+      "faults": "PASS six independent abrupt process exits, both contracts, three boundaries; real SQLite receiver write lock",
+      "chromium": "PASS real DOM and FastAPI in-process bridge; actual socket browser navigation attempted, blocked ERR_BLOCKED_BY_ADMINISTRATOR",
+      "socket_http": "PASS Uvicorn + HTTPX on loopback; both providers, prepare/dispatch/plan/observe/deny and assets",
+      "api_contract": "PASS 22 typed paths, generated OpenAPI equality and 404/410/411/413 assertions",
+      "mcp_registration": "PASS 19 unique registrations and mocked HTTP/SDK regressions; real SDK missing",
+      "contracts": "2 executable pinned simulator contracts",
+      "public_showcase": "PASS three scenarios and isolation checks; also from installed wheel",
+      "wheel": "PASS built, installed in independent target, prior-version pair probes and showcase passed; 20 packaged files byte-for-byte identical",
+      "store_compatibility": "PASS installed RC opened source-created v1.0.0/1.0.1/1.0.2/1.0.3 pairs; five identity fields, 3 attempts, valid evidence and handoff preserved; retry blocked; legacy membership unverified"
     },
-    "still_not_verified": [
-      "Full MOCK_IDEMPOTENT flow from Kiro IDE chat (not all 19 MCP tools invoked)",
-      "Live PostFileSave trigger on .kiro/hooks/kernel-properties.json",
-      "Integrated single pytest run combining 247 RC1 baseline tests and 20 new Kiro tests",
-      "MANIFEST.sha256 and release wheel resynchronization after Mission 01B/03 edits",
-      "Public GitHub repository, Crew repository, live showcase HTTPS deployment, YouTube demo video, and Devpost submission"
+    "ledger_loss_demo": {
+      "scope": "LOCAL_SIMULATION_ONLY",
+      "original_dispatch": "CHANNEL_TIMEOUT",
+      "ledger_reconstructed": true,
+      "same_correlation": true,
+      "dispatch_http_status": 409,
+      "reason": "LEDGER_CONTINUITY_UNPROVEN",
+      "effect_knowledge": "UNKNOWN",
+      "historical_knowledge": "EFFECT_CONFIRMED",
+      "evidence_validity": "CONTINUITY_UNPROVEN",
+      "remote_effects": 1
+    },
+    "dependency_versions": {
+      "fastapi": "0.128.2",
+      "uvicorn": "0.48.0",
+      "pydantic": "2.13.5",
+      "httpx": "0.28.1",
+      "pytest": "9.0.2",
+      "starlette": "0.50.0",
+      "playwright": "1.57.0",
+      "PyYAML": "6.0.3"
+    },
+    "not_verified": [
+      "real Kiro host and actual Kiro development history",
+      "real MCP SDK handshake (dependency unavailable)",
+      "real Crew/React host",
+      "actual Chromium socket navigation (blocked by environment)",
+      "Docker image/public deployment",
+      "cross-platform CI execution",
+      "dependency vulnerability scan",
+      "whole-product coverage/mutation score or exhaustive process crash/lock matrix",
+      "real external adapters and production security",
+      "coordinated rollback or complete arbitrary corruption detection",
+      "public submission/eligibility and secondary prize evidence"
     ]
+  },
+  "entrant_prior_host_evidence": {
+    "source": "RESULTADO_MISION_01B\u201305, summarized in docs/hackathon/KIRO_DEVELOPMENT_LOG.md",
+    "sdk": "MCP 1.30.0",
+    "kiro_ide": "1.4.154, 19 tools, six-call recovery, steering/preflight, 20 Kiro-authored tests on retired public routes",
+    "kiro_crew": "0.14.0, Evidence Desk 1.0.2 installed and reviewer executed"
+  },
+  "not_verified_current": [
+    "Crew 1.1.1 actual host backend, signed proxy and draft selection",
+    "Kiro IDE/Power installation and MCP handshake of this exact candidate (prior direct MCP verified on entrant machine)",
+    "Windows updated host, public release and independent Crew repository",
+    "whole-product coverage, dependency vulnerability scan, production adapters/IAM"
+  ],
+  "judge_build_revision": "2",
+  "judge_build_review": {
+    "focused_python": "PASS 12 cases (9 adapter and 3 setup); 252-case full suite before adding the three setup tests",
+    "crew_node": "PASS 18; bundle rebuilt and syntax checked",
+    "native_adapter_socket": "PASS signed read-only GET, one-use owner claim, same operation, exactly one dispatch",
+    "direct_api_sample": "PASS against real loopback gateway; one dispatch; no LLM",
+    "power": "PASS generated config with absolute interpreter, copied native instructions and skill; real Power import pending",
+    "setup": "Full fresh dependency installation and real IDE/Crew host activation not executed in this environment; MCP SDK not installed here",
+    "language": "English source and submission materials; historic screenshots may retain host language; capture new native screenshots in English."
   }
 }

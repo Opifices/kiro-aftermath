@@ -1,6 +1,6 @@
-# Tested environment
+# Native release build environment
 
-Python 3.13.5; local Linux environment. These are observed versions, not a fully locked dependency graph or vulnerability audit.
+Local Linux; Python 3.13.5; Node 22.16.0. These are observed versions, not a fully locked dependency graph.
 
 - fastapi 0.128.2
 - uvicorn 0.48.0
@@ -10,3 +10,5 @@ Python 3.13.5; local Linux environment. These are observed versions, not a fully
 - starlette 0.50.0
 - playwright 1.57.0
 - PyYAML 6.0.3
+
+Previous entrant host: Kiro IDE 1.4.154, Kiro Crew 0.14.0, MCP 1.30.0. New Crew version pending host acceptance.

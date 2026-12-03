@@ -1,16 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kiro-aftermath",
-  "version": "1.1.0-rc.1",
-  "description": "Reference Power: identify and reconcile external effects of Kiro agent actions (local demo only)",
+  "version": "1.2.0-rc.1",
+  "description": "Recover uncertain simulated external effects: inspect evidence, evaluate retries and review incidents in Kiro.",
   "author": {
     "name": "Kiro Aftermath Contributors"
   },
   "keywords": [
-    "kiro",
+    "aftermath",
+    "incident recovery",
+    "timeout",
+    "uncertain external effect",
+    "idempotency",
+    "reconciliation",
     "recovery",
-    "mcp",
-    "effects",
-    "reconciliation"
+    "lost acknowledgement"
   ]
 }

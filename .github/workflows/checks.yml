@@ -17,6 +17,7 @@ jobs:
       - run: python scripts/check_artifacts.py
       - run: python scripts/check_policy_mutations.py
       - run: python scripts/http_smoke.py --api-only
+      - run: python scripts/native_crew_smoke.py
       - run: python scripts/mcp_smoke.py
       - run: python -m pip wheel --no-deps -w dist .
   browser-and-crew:
